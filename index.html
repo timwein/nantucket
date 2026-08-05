@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nantucket July 2027 — Rental Tracker · Run 10</title>
+<style>
+:root{
+  --bg:#faf9f7; --panel:#ffffff; --ink:#16181d; --muted:#646a75; --line:#e2e0dc;
+  --accent:#1d4f7c; --new:#0f7a4d; --shortlist:#1d4f7c; --watch:#8a6a12; --gone:#9a2f2f; --out:#7a7a7a;
+  --hl:#fdf7e6;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#111316; --panel:#181b1f; --ink:#e8e6e2; --muted:#9aa0aa; --line:#2a2e34;
+    --accent:#79b3e0; --new:#4fc48a; --shortlist:#79b3e0; --watch:#d8ae4a; --gone:#e07a7a; --out:#8a8a8a;
+    --hl:#22201a;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+header{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:22px}
+h1{font-size:23px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:13px}
+.canon{font-size:12px;color:var(--muted);margin-top:8px}
+.canon a{color:var(--accent);text-decoration:none}
+.verdict{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--new);
+  padding:14px 16px;border-radius:6px;margin:18px 0 22px;font-size:15.5px}
+.verdict b{color:var(--new)}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);
+  margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;margin-bottom:8px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:11px 13px}
+.stat .n{font-size:24px;font-weight:650;letter-spacing:-.02em}
+.stat .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel);
+  border:1px solid var(--line);border-radius:6px;overflow:hidden}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--panel)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr.hl td{background:var(--hl)}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;padding:2px 6px;
+  border-radius:3px;color:#fff;white-space:nowrap}
+.t-new{background:var(--new)} .t-short{background:var(--shortlist)} .t-watch{background:var(--watch)}
+.t-gone{background:var(--gone)} .t-out{background:var(--out)}
+a{color:var(--accent)}
+.small{font-size:12px;color:var(--muted)}
+.rank{font-weight:700;color:var(--muted);font-size:12px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ul.tl{list-style:none;padding:0;margin:0}
+ul.tl li{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:11px 13px;margin-bottom:8px}
+ul.tl li b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.act{border-left:4px solid var(--watch)}
+.ok{color:var(--new);font-weight:600} .no{color:var(--muted)} .warn{color:var(--watch);font-weight:600}
+.log{font-size:13px}
+.log dt{font-weight:650;margin-top:12px}
+.log dd{margin:2px 0 0 0;color:var(--muted)}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:13px 16px;font-size:13.5px}
+.q ol{margin:0;padding-left:20px} .q li{margin-bottom:7px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Nantucket · July 2027 · Whole-house rental tracker</h1>
+  <div class="sub">Run 10 — Wednesday 5 August 2026 · 5+ bedrooms · $15,000–$30,000/week · Town &amp; edge of Town preferred · renovated · real outdoor living</div>
+  <div class="canon">This page: <a href="https://timwein.github.io/nantucket/">timwein.github.io/nantucket</a> — regenerated in full each run.</div>
+</header>
+
+<div class="verdict">
+  <b>23 Orange Street enters at #4 — 5BR, steps from Main Street, $19,900/wk, and a lap pool that two of the four listing agencies never mention.</b>
+  It is the cheapest house on the shortlist by $3,600/week and the best-located. 107 Main Street was found and killed the same run (its attached cottage "may be occupied by another tenant"). Still <em>zero</em> 2027 rates published by any brokerage — tenth run running — though Great Point's 2027 header has now spread to a third of its four page variants.
+</div>
+
+<div class="counts">
+  <div class="stat"><div class="n">11</div><div class="l">Shortlist</div></div>
+  <div class="stat"><div class="n">6</div><div class="l">Watching</div></div>
+  <div class="stat"><div class="n">1</div><div class="l">Bookable today</div></div>
+  <div class="stat"><div class="n">14</div><div class="l">Sources live</div></div>
+  <div class="stat"><div class="n">26</div><div class="l">Days → 31 Aug</div></div>
+  <div class="stat"><div class="n">164</div><div class="l">Days → 16 Jan SSA</div></div>
+  <div class="stat"><div class="n">330</div><div class="l">Days → 1 Jul 2027</div></div>
+</div>
+
+<h2>Action — still open</h2>
+<ul class="tl">
+  <li class="act"><b>Call Congdon &amp; Coleman · 508-325-5000 · not done · highest value</b>
+  One call answers the two biggest open questions at once: what a July week at <strong>5 Monohansett Road</strong> actually costs (the automated route to this number is now proven closed — every rate cell on both jpfco and Congdon renders <code>$0</code> against a stated $25,000–$30,000 range, and no other agency carries the house), and whether <strong>13R Evergreen Way</strong> is really 5 bedrooms when its January-2025 sale record says 4. Congdon shows only 32 of its 738 listings at a time and truncates its outdoor descriptions mid-word.</li>
+  <li class="act"><b>Call Fisher · 508-228-4407 · not done · 26 days to 31 Aug</b>
+  Fisher's rental search has been unfetchable for ten straight runs, so its inventory is a permanent blind spot. New detail today: its own rate pages still say <em>"We are in the process of confirming <strong>2026</strong> rates with homeowners"</em> — 2027 is not close on that site.</li>
+  <li class="act"><b>Call Great Point again · 508-228-2266 · relationship open</b>
+  Ask when 2027 rates actually post — the index header now says 2027 on three of four URL variants while every rate behind it is 2026 and was last updated 13 May 2026. Also ask about 23 Orange Street: does it have a pool, how big is the lot, and does it sleep 8 or 10?</li>
+  <li><b>Jordan / jpfco · new suggestion, earning its keep</b>
+  jpfco produced the full rate tables for 107 Main, 28 Pleasant and 23 Orange today, and the entire 5 Monohansett outdoor picture last run. 762 listings.</li>
+</ul>
+
+<h2>Candidates</h2>
+<div class="scroll">
+<table>
+<thead><tr>
+<th></th><th>Status</th><th>Address / area</th><th>Agency</th><th>BR</th><th>$/week (2026)</th>
+<th>Est. 2027</th><th>July 2027 weeks open</th><th>Condition evidence</th><th>Outdoor</th>
+</tr></thead>
+<tbody>
+
+<tr>
+<td class="rank">1</td><td><span class="tag t-short">SHORTLIST</span></td>
+<td><a href="https://www.greatpointproperties.com/nantucket-vacation-rentals/47a-west-chester-street">47A West Chester St</a><div class="small">West of Town · ½ mi to centre · 1.22 ac</div></td>
+<td>Great Point<div class="small">Atlantic East, BHHS</div></td>
+<td>5 / 4.5</td><td>$24,000</td><td>$25.2–25.9k</td>
+<td class="no">Not published</td>
+<td>Year built 1990, <b>renovated 2017</b> (Fisher sale rec); "updated kitchen and bathrooms"; Atlantic East adds new furnishings 2023. Kitchen/baths ~10 yrs old by 2027.</td>
+<td>Heated in-ground pool + hot tub, bluestone patio, <b>gas fire pit</b>, deck off kitchen, "tucked away from the road providing privacy for outdoor entertaining". <b>Passes both tests.</b> Largest lot in the search.</td>
+</tr>
+
+<tr>
+<td class="rank">2</td><td><span class="tag t-short">SHORTLIST</span></td>
+<td><a href="https://www.jpfco.com/nantucket-rentals/Surfside/5-Monohansett-Road-2923.html">5 Monohansett Rd</a><div class="small">Surfside · ~2 mi · 1.19 ac</div></td>
+<td>Congdon / Jordan</td>
+<td>5 / 5.2</td>
+<td class="warn">$25,000–30,000<div class="small">every cell renders $0</div></td>
+<td class="warn">$26.3–32.4k</td>
+<td class="no">Not published</td>
+<td><b>Built 2016</b> — Great Point sale rec mls_86717, internally consistent (sold $3,150,000 vs $3,295,000 ask, Nov 2020). 11 yrs old in 2027.</td>
+<td><b>Best-documented outdoor in the tracker.</b> Covered porch with swing; patio courtyard with outdoor fireplace; <b>ten-seat al fresco table</b>; Traeger + wood-burning pizza oven; PebbleTec pool + hot tub; private gas fire-pit seating area; 31'×38' sport court; pool house included (bar, TV, half bath — no kitchen).</td>
+</tr>
+
+<tr>
+<td class="rank">3</td><td><span class="tag t-short">SHORTLIST</span></td>
+<td><a href="https://www.jpfco.com/nantucket-rentals/Town/10-Lyon-Street-2904.html">10 Lyon St</a><div class="small">Town · &lt;½ mi to Main St · 0.08 ac</div></td>
+<td>Jordan / Maury<div class="small">GPP, Congdon, BHHS</div></td>
+<td>7 / 7.5</td><td>$23,500<div class="small">Congdon's $24,750 is the outlier</div></td><td>$24.7–25.4k</td>
+<td class="no">Not published</td>
+<td><b>Complete 2024 renovation</b> — Maury and Congdon independently; explained by a $4,250,000 sale on 13 Nov 2023. <b>Most recent renovation of any non-new-build here.</b></td>
+<td><b>Covered deck, outdoor dining furniture, seating for ten</b>; two fire pits (sale record); porch swings, plush seating, loungers, gas grill. <b>Blocker: 0.08 acres</b> under a 5,010 sq ft three-storey house — the "corn hole and croquet" copy is not credible.</td>
+</tr>
+
+<tr class="hl">
+<td class="rank">4</td><td><span class="tag t-new">NEW</span></td>
+<td><a href="https://www.greatpointproperties.com/nantucket-vacation-rentals/23-orange-street">23 Orange St</a><div class="small">Town · <b>steps from Main St</b> · 0.4 mi beach · permit #008328</div></td>
+<td>Great Point / Jordan<div class="small">Fisher, Maury</div></td>
+<td>5 / 5.2<div class="small">Fisher says 7 baths</div></td>
+<td><b>$19,500–19,900</b><div class="small">July: $19,900 (1–18, 26–31), $19,500 (19–25)</div></td>
+<td><b>$20.5–21.5k</b><div class="small">biggest headroom on the shortlist</div></td>
+<td class="no">Not published</td>
+<td>Built 1831, <b>renovated 2016</b> — GPP sale rec mls_89515, and its 5BR/5.2BA <b>matches the current rental exactly</b>, so the date is load-bearing. Sold $4,137,000 on 24 May 2023.</td>
+<td><b>A lap pool</b> — Fisher: <em>"an exquisite backyard with a well-sized lap pool, a rare rental amenity so close to town"</em>; jpfco adds spa/hot tub, high-top table, 2 chairs, 4 pool lounges. jpfco: <em>"Private patio with table, chairs, grill and gas powered fire pit off the kitchen."</em> Roof walk with 4 loungers + harbour views. Outdoor shower. <b>No stated shade — the one gap.</b></td>
+</tr>
+
+<tr>
+<td class="rank">5</td><td><span class="tag t-short">SHORTLIST</span></td>
+<td><a href="https://www.greatpointproperties.com/nantucket-vacation-rentals/32-hooper-farm-road">32 Hooper Farm Rd</a><div class="small">Mid Island · 1.5 mi · 0.42 ac · permit 029340</div></td>
+<td>Great Point / Fisher / Maury</td>
+<td>5 / 4</td><td>$22,500<div class="small">three sources agree</div></td><td>$23.6–24.3k</td>
+<td class="no">Fisher calendar runs to Dec 2027; all 2027 cells empty</td>
+<td>Built 1955, renovated 2015; <b>new owner's autumn-2025 refresh</b> after a full-ask $2,995,000 sale (paint, furnishings, +1 bath, +1 bedroom). Good and recent, <b>not a gut</b>.</td>
+<td>Saltwater pool, <b>fully fenced yard</b> — the only listing anywhere that states fencing — bluestone patio round a fire pit, "generous outdoor dining and lounging areas", basketball half court, outdoor shower. <b>No grill named; no shade.</b></td>
+</tr>
+
+<tr>
+<td class="rank">6</td><td><span class="tag t-short">SHORTLIST</span></td>
+<td><a href="https://www.congdonandcoleman.com/nantucket-rentals/surfside/13r-evergreen-way/">13R Evergreen Way</a><div class="small">Surfside / Mid-Island · 0.9186 ac · permit 029282</div></td>
+<td>Congdon &amp; Coleman</td>
+<td class="warn">5 / 6.5<div class="small">sale rec says 4 / 4.1</div></td>
+<td>$24,000<div class="small">detail page renders $0</div></td><td>$25.2–25.9k</td>
+<td class="no">Not published</td>
+<td><b>Built 2024</b> — confirmed today by GPP sale rec mls_91688 (sold $3,400,000, 14 Jan 2025) on top of the vacant-land tell. <b>1–2 years old in July 2027 — the newest house in the search.</b></td>
+<td><b>Upgraded today.</b> Sale record: <em>"a backyard oasis, complete with a pool and stone patio, surrounded by mature landscaping that enhances the property's sense of seclusion"</em> — <b>a pool Congdon never mentions.</b> Plus front porch, shell drive bordered by evergreens, deck, outdoor dining area, outdoor shower.</td>
+</tr>
+
+<tr>
+<td class="rank">7</td><td><span class="tag t-short">SHORTLIST</span></td>
+<td><a href="https://www.greatpointproperties.com/nantucket-vacation-rentals/1-derrymore-road">1 Derrymore Rd</a><div class="small">Cliff · 0.8 mi town · 0.22 ac (2012 rec) · permit 028882</div></td>
+<td>Congdon / GPP / Jordan / Maury</td>
+<td>5 / 5.5<div class="small">all en suite</div></td>
+<td class="warn">$26,500–29,500</td><td class="warn">$31.0–31.9k<div class="small">through the ceiling</div></td>
+<td class="no">Not published</td>
+<td><b>"Brand new custom home"</b> with modern finishes throughout. Cleanest condition claim in the search. Cook's kitchen, media room, two washer/dryer sets.</td>
+<td>Saltwater pool + infinity spa, "beautifully landscaped large yard", hot tub, gas BBQ, deck, porch, patio, outdoor dining area. <b>Lot probably 0.22 ac — a very full site for all of that. Verify.</b></td>
+</tr>
+
+<tr>
+<td class="rank">8</td><td><span class="tag t-short">SHORTLIST</span></td>
+<td><a href="https://www.greatpointproperties.com/nantucket-vacation-rentals/74-main-street">74 Main St</a><div class="small">Town · 0.13 ac (2011 rec) · permit 029526</div></td>
+<td>Congdon / GPP / Lee / BHHS</td>
+<td>5 / 4</td><td>$20,000–28,000</td><td class="warn">$29.4–30.2k at peak</td>
+<td class="no">Not published</td>
+<td>"Carefully renovated and designed by the owner, an artist and architect"; "New Gourmet Kitchen". <b>No renovation year anywhere</b> — the 2000 date on the Fisher record is a 2011 snapshot of a 4BR house, do not use it.</td>
+<td><b>Pergola-covered deck</b> — real shade. Quiet back yard behind a large front yard, garden, outdoor dining area, propane grill, large spa, outdoor shower.</td>
+</tr>
+
+<tr>
+<td class="rank">9</td><td><span class="tag t-short">SHORTLIST</span></td>
+<td><a href="https://www.greatpointproperties.com/nantucket-vacation-rentals/41-dukes-road">41 Dukes Rd</a><div class="small">West of Town · 1.2 mi · 0.46 ac · on the Madaket bike path</div></td>
+<td>Great Point <span class="small">(broker pick)</span> / Maury</td>
+<td>5 / 4.5</td><td><b>$16,000</b></td><td><b>$16.8–17.3k</b></td>
+<td class="no">Not published</td>
+<td>Built 1994, <b>renovated 2016</b>: "transformed in 2016 to feature beautifully opened spaces with a tailored design and contemporary finish". Broker called it "a little bit more dated than the others" — ask whether that means furniture or kitchen/baths.</td>
+<td><b>Best-documented outdoor furniture anywhere:</b> "the sunny back deck offers a comfortable seating area and dining table <b>with umbrella</b>… great sunsets from the deck!" Kitchen "flows easily to outdoor dining". Gas grill, outdoor shower.</td>
+</tr>
+
+<tr>
+<td class="rank">10</td><td><span class="tag t-short">SHORTLIST</span></td>
+<td><a href="https://www.greatpointproperties.com/nantucket-vacation-rentals/9-west-chester-street">9 West Chester St</a><div class="small">Town · permit #020012 · lot unknown</div></td>
+<td>Great Point / Atlantic East<div class="small">Maury, Congdon, jpfco, BHHS</div></td>
+<td>6 / 6.5</td><td>$17,500–20,000<div class="small">July $20,000</div></td><td>$21.0–21.6k</td>
+<td class="no">Not published</td>
+<td><b>Renovated 2020</b> (Great Point) vs <b>2021</b> (Atlantic East) — one-year discrepancy, flagged not resolved. Either way clean. "Open gourmet kitchen", en suite throughout.</td>
+<td><b>The weak point.</b> Yard, patio, gas grill, outdoor furniture. <b>Explicitly no deck, no pool, no hot tub, no outdoor shower.</b> Nantucket Hotel pool access — real, but not private outdoor living.</td>
+</tr>
+
+<tr>
+<td class="rank">11</td><td><span class="tag t-short">SHORTLIST</span></td>
+<td><a href="https://www.greatpointproperties.com/nantucket-vacation-rentals/9-pilgrim-court">9 Pilgrim Ct</a><div class="small">Cliff · 0.9 mi town · 0.18 ac · permit #015350</div></td>
+<td>Great Point <span class="small">(broker's own #1)</span></td>
+<td>5 / 5.5<div class="small">sleeps 8</div></td><td>$20,000</td><td>$21.0–21.6k</td>
+<td class="no">Not published</td>
+<td><b>Built 2012</b>, no renovation needed (Fisher rec). "Meticulously maintained", "turn-key", private cul-de-sac. Sold $4,800,000 Oct 2020.</td>
+<td>"One of two inviting patios"; primary balcony overlooking the patio below; gas BBQ, outdoor shower, garden. <b>No deck, no stated dining capacity, no shade, no pool.</b></td>
+</tr>
+
+<tr>
+<td class="rank"></td><td><span class="tag t-watch">WATCH</span></td>
+<td><a href="https://www.weneedavacation.com/Nantucket/Nantucket-town-Vacation-Rental-31238/">Naushop house · WNAV 31238</a><div class="small">Naushop · owner-direct · Nobadeer 0.4 mi</div></td>
+<td>Owner-direct</td>
+<td>6 / 6.5<div class="small">headline says 7 — verify</div></td>
+<td><b>$15,450</b><div class="small">monthly July $50–55k ≈ $11.6–12.8k/wk normalised</div></td>
+<td><b>Already 2027</b></td>
+<td class="ok">All four July weeks open — 9th straight day</td>
+<td>"Brand new everything." Stainless, gas stove, granite island seating 5, marble walk-in shower en suite. Reads new-build; no year given.</td>
+<td>Rear patio with <b>two gas grilles</b> and dining set; rear porch; flagstone patio; outdoor furniture for lounging and dining; outdoor shower. <b>Risk: Naushop is a dense planned subdivision — privacy unproven. Ask for a photo of the yard, not the patio.</b></td>
+</tr>
+
+<tr>
+<td class="rank"></td><td><span class="tag t-watch">WATCH</span></td>
+<td><a href="https://www.weneedavacation.com/Nantucket/Nantucket-town-Vacation-Rental-40838/">"BoutThyme" · WNAV 40838</a><div class="small">Downtown · owner-direct</div></td>
+<td>Owner-direct</td>
+<td>5 / 5.5</td><td>$20,000 (2026 Jul/Aug)</td><td>—</td>
+<td class="warn">Calendar open to Sep 2027 — <b>no July price yet</b> (6th run)</td>
+<td>"Antique reproduction home with modern amenities", "maintained to the highest standards". Professional stainless kitchen, bath per bedroom. No renovation date; address unpublished so no sale record.</td>
+<td>Private patio off the kitchen with a water feature and a <b>ten-seat dining table</b>, grill, umbrella, deck/porch. <b>Passes both tests.</b> Shortlist-grade on merit — gated only on a July 2027 rate.</td>
+</tr>
+
+<tr>
+<td class="rank"></td><td><span class="tag t-watch">WATCH</span></td>
+<td><a href="https://www.weneedavacation.com/Nantucket/Nantucket-town-Vacation-Rental-30765/">WNAV 30765</a><div class="small">Town — "approximately 200 steps from town centre"</div></td>
+<td>Owner-direct</td>
+<td class="warn">5 / 4.5<div class="small">index says 6 — 9 runs unresolved</div></td>
+<td>$17,875 peak</td><td>—</td>
+<td class="warn">Jan 1 2027 $14,400 only; Feb–Dec blank</td>
+<td><b>"Beautifully renovated in 2018"</b>, "newly renovated en suite bathrooms". Best condition claim of the owner-direct set.</td>
+<td>Back deck with dining area + <b>covered front porch</b> — two zones, one shaded. Outdoor shower, BBQ grill. <b>Best location in the entire search.</b></td>
+</tr>
+
+<tr class="hl">
+<td class="rank"></td><td><span class="tag t-new">NEW</span> <span class="tag t-watch">WATCH</span></td>
+<td><a href="https://www.jpfco.com/nantucket-rentals/Town/28-Pleasant-Street-3274.html">28 Pleasant St</a><div class="small">Town · 0.4 mi town · 0.6 mi beach</div></td>
+<td>Jordan / Congdon<div class="small">GPP, Maury</div></td>
+<td>5 / 5<div class="small">sleeps 10</div></td>
+<td><b>$16,000</b> July flat<div class="small">Jun $14,000 · Sep $12–14,000</div></td>
+<td><b>$16.8–17.3k</b></td>
+<td class="no">Not published</td>
+<td class="warn"><b>The blocker: no year built, no house renovation year anywhere.</b> Only "backyard was redone in the winter of '21". One sale-record hunt today found nothing.</td>
+<td><em>"The side door off the kitchen opens onto a <b>covered porch with seating</b>, the yard and patio area for outdoor dining, the enclosed outdoor shower…"</em> — the <b>fifth covered outdoor room</b> found in ten runs, and it is off the kitchen. No grill named, no seat count.</td>
+</tr>
+
+<tr>
+<td class="rank"></td><td><span class="tag t-watch">WATCH</span></td>
+<td><a href="https://www.greatpointproperties.com/nantucket-vacation-rentals/13-new-lane">13 New Lane</a><div class="small">Town · 1 mi town &amp; beach · permit #002298</div></td>
+<td>Great Point</td>
+<td>5 / 5.1<div class="small">sleeps 12</div></td>
+<td>$22,000 July</td><td>$23.1–23.8k</td>
+<td class="no">Not published</td>
+<td class="warn"><b>No year built and no renovation year anywhere on the page.</b></td>
+<td class="warn">Only "French doors that open to a large patio", yard, patio, gas BBQ, outdoor shower. No deck, no seating, no shade, no pool.</td>
+</tr>
+
+<tr>
+<td class="rank"></td><td><span class="tag t-watch">WATCH</span></td>
+<td><a href="https://www.greatpointproperties.com/nantucket-vacation-rentals/26-masaquet-road">26 Masaquet Rd</a><div class="small">Surfside · <b>3 mi to town</b> · permit #026632</div></td>
+<td>Great Point</td>
+<td>6 / 5.2<div class="small">sleeps only 9</div></td>
+<td class="warn">$19,500 July — <b>table incoherent</b><div class="small">Aug/Sep show $30,000, which is backwards</div></td>
+<td class="warn">Unreliable</td>
+<td class="no">Not published</td>
+<td class="warn">Cosmetic only: "newly refurbished", "brand new for 2026 with fresh linens and decor". Linens and decor is not a renovation.</td>
+<td>Genuinely decent: deck, pool, large yard, French doors to the back deck, outdoor shower. Undermined by distance, occupancy and untrustworthy rates.</td>
+</tr>
+
+<tr>
+<td class="rank"></td><td><span class="tag t-gone">RULED OUT</span></td>
+<td><a href="https://www.greatpointproperties.com/nantucket-vacation-rentals/107-main-street">107 Main St</a><div class="small">Town · permit #019640</div></td>
+<td>Great Point / Jordan<div class="small">Maury, Raveis</div></td>
+<td>6 / 5</td><td>$15,750–19,250<div class="small">GPP shows a flat $17,500 — conflict</div></td><td>—</td><td>—</td>
+<td>Built <b>1694</b>; "tastefully and carefully renovated" with <b>no year given</b>.</td>
+<td><b>Killed on the cottage.</b> Great Point verbatim: <em>"Skyemoor has an attached cottage that shares a wall with the main house"</em> — 3BR/2BA, may be rented with the house, but <b>"may be occupied by another tenant."</b> Same failure mode as 12.5 Sherburne, stated outright. Outdoor also thin.</td>
+</tr>
+
+<tr>
+<td class="rank"></td><td><span class="tag t-gone">RULED OUT</span></td>
+<td>38 Union St<div class="small">Town · 0.11 ac</div></td>
+<td>Congdon / GPP / jpfco</td>
+<td>5 / 4</td><td>$16,500–18,400</td><td>—</td><td>—</td>
+<td><b>Year renovated 1993</b> on a 2022 sale record whose 5BR/4BA matches the current rental exactly — so the date is load-bearing. 34 years old by July 2027.</td>
+<td>Was promising — three private outdoor spaces, sectional seating, a stated umbrella. Flips back only if the April-2022 buyer has since renovated.</td>
+</tr>
+
+<tr>
+<td class="rank"></td><td><span class="tag t-gone">RULED OUT</span></td>
+<td>65 Centre St<div class="small">Town · steps from downtown</div></td>
+<td>Great Point <span class="small">(broker pick)</span></td>
+<td>5 / 4.3<div class="small">sleeps 8</div></td>
+<td class="warn">$27,500</td><td class="warn">$28.9–29.7k</td><td>—</td>
+<td>Best-documented renovation in the search until 10 Lyon: a <b>2020 gut</b> of a 1920s structure, reclaimed materials, four levels.</td>
+<td><b>Outdoor is the disqualifier:</b> an all-season porch "offering a wonderful perch <b>above the street</b>", a patio, a charcoal BBQ. No yard, no deck. Broker independently called Centre St "a busier road". Fails both tests.</td>
+</tr>
+
+<tr>
+<td class="rank"></td><td><span class="tag t-gone">RULED OUT</span></td>
+<td>12.5 Sherburne Tpke<div class="small">Cliff</div></td>
+<td>Great Point</td>
+<td>5 / 4.1</td><td>$20,000</td><td>—</td><td>—</td>
+<td>—</td>
+<td><b>Shared guest cottage</b> that may hold other renters, accessed through a mudroom off the main-house kitchen.</td>
+</tr>
+
+<tr>
+<td class="rank"></td><td><span class="tag t-out">OUT</span></td>
+<td>WNAV 4804 · WNAV 33278 · WNAV 40415<div class="small">"Estate at South Mill" · "Beautiful Dreamer" · "Sandrift"</div></td>
+<td>Owner-direct</td>
+<td>5–8</td><td>$10,550–30,000</td><td>—</td><td>—</td>
+<td>4804 photo timestamps stop July 2022. 40415 "retains its original Nantucket charm" — no updating evidence.</td>
+<td>4804 and 33278 are <b>compounds</b> (main house + cottage). 40415's calendar stops at June 2027 — the only 2027-closed listing on the site.</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<h2>What matters now</h2>
+<ul class="tl">
+  <li><b>Now → 31 August 2026 · 26 days</b> The first-refusal window. Nantucket owners give this summer's tenants first call on next summer, and Fisher's own FAQ says returning renters rebook "just after they return home from their vacations". Anything that gets renewed in the next four weeks never reaches a public listing. This is why the phone calls beat the sweep.</li>
+  <li><b>Late autumn 2026 → February 2027</b> The bulk of 2027 brokerage inventory posts. Ten runs in, not one brokerage has published a single 2027 <em>rate</em>. But the plumbing keeps going in ahead of the prices — Fisher's calendars already run to December 2027 with empty cells, and Great Point's 2027 header has spread from one URL variant to two to three on three consecutive days. Watch for cells filling, not for calendars appearing.</li>
+  <li><b>1 January 2027 · 149 days</b> Fisher advises securing a house by this date if you need a car on the island.</li>
+  <li><b>16 January 2027 · 164 days</b> Steamship Authority vehicle reservations open (Headstart); 23 January for the general public. Everything compresses in front of this.</li>
+  <li><b>1 July 2027 · 330 days</b> Arrival.</li>
+</ul>
+
+<h2>Questions for the brokers</h2>
+<div class="q">
+<ol>
+<li><b>5 Monohansett (Congdon or Jordan) — what does a July 2027 week actually cost?</b> The range is $25,000–$30,000 and every rate cell on both sites reads $0. This one number decides whether the best-fitting house in the search is affordable. Also: is the pool house included and exclusive? Is the pool heated?</li>
+<li><b>23 Orange Street (Great Point or Fisher) — is there a pool, and how big is the lot?</b> Fisher and Jordan describe a lap pool with a spa; Great Point and Maury describe only a patio and a grassy yard and list no pool. The May-2023 sale listing describes the outdoor space in detail and never mentions one — so was it built after 2023? Does it sleep 8 or 10? Is anything out there shaded?</li>
+<li><b>13R Evergreen Way (Congdon) — is it five bedrooms or four?</b> The January-2025 sale record says 4BR/4.1BA in 2,596 sq ft; the rental says 5BR/6.5BA over three floors sleeping 12. Was a level finished in 2025? Is there a pool (the sale record says yes, your listing doesn't say)? Is there a cottage on the acre, or was the second dwelling only ever an available upgrade?</li>
+<li><b>47A West Chester — is the one-bedroom guest house at the entrance part of the rental, or can strangers occupy it?</b> Still the highest-information question on the current #1. Also: sleeps 10 or 14?</li>
+<li><b>10 Lyon Street — how big is the yard really?</b> 0.08 acres under a 5,010 sq ft three-storey house leaves about 3,500 sq ft total. Is the covered porch the whole outdoor space? What did the 2024 renovation cover? Is the peak week $23,500 or $24,750?</li>
+<li><b>28 Pleasant Street — what year was the house built or last renovated?</b> Nothing on any listing answers it; the only date anywhere is "backyard redone winter 2021". Is there a grill, and how many can eat on the covered porch?</li>
+<li><b>32 Hooper Farm — is the backyard studio included and exclusive? Is there a grill?</b> The copy promises "outdoor dining" but never names a BBQ. Is any of the bluestone patio shaded? What did the autumn-2025 work actually cover — was the kitchen touched?</li>
+<li><b>1 Derrymore — what is the lot size, and will the 2027 rate exceed $30,000?</b> It is $29,500 today with zero headroom.</li>
+<li><b>74 Main — which weeks carry the $28,000 top of the range, and what does a July week cost?</b> When was it last renovated?</li>
+<li><b>9 West Chester — renovated 2020 or 2021? Is there any deck or shade, and how big is the lot?</b> No agency publishes a lot size.</li>
+<li><b>41 Dukes — what did "a little bit more dated" mean:</b> furniture and decor, or kitchen and bathrooms?</li>
+<li><b>Great Point — your index header now says 2027 on three of four page variants, but every rate behind it is 2026 and was last updated 13 May 2026. When do 2027 rates actually post?</b></li>
+<li><b>All of them:</b> which houses will genuinely be free for July 2027, have any 2026 tenants already renewed, what will the 2027 rates be — and <b>please send photographs of the outdoor space specifically.</b></li>
+</ol>
+</div>
+
+<h2>Source health</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Source</th><th>Fetchable</th><th>2027 calendar</th><th>2027 rates</th><th>Notes from this run</th></tr></thead>
+<tbody>
+<tr><td><b>WeNeedAVacation</b></td><td class="ok">Yes</td><td class="ok">Open to Sep 2027</td><td class="warn">One owner only</td><td>Naushop 31238 holds all four July 2027 weeks at $15,450, unbooked for a ninth day. 40838 and 30765 still price January 2027 only. Owner-direct leads the brokerages by months — this is where a 2027 rate will appear first.</td></tr>
+<tr><td><b>Great Point Properties</b></td><td class="ok">Yes</td><td class="no">No</td><td class="no">None</td><td><b>Header rollover advanced again: ?page=2 flipped 2026 → 2027 today.</b> Bare, ?page=1 and ?page=2 all read 2027; ?page=3 still 2026. Three-prompt verified. But 47A's listing page is still nine 2026 rate rows, calendar June–Sep 2026, "rates last updated 05/13/2026", © 2026 footer, and the string "2027" absent. Plumbing, not prices. Its <code>/nantucket-real-estate/…/mls_…</code> sale records were the highest-yield tool this run — they produced 23 Orange's renovation year and 13R Evergreen's build year, lot and pool.</td></tr>
+<tr><td><b>Congdon &amp; Coleman</b></td><td class="ok">Yes</td><td class="no">No</td><td class="no">None</td><td>Still the most productive source and the one with the worst data. Shows 32 of 738 listings at a time, rotates them, and truncates outdoor descriptions mid-word behind a "Show More" that isn't in the HTML. <b>Confirmed again today:</b> 13R Evergreen's pool and stone patio appear on Great Point's sale record and nowhere in Congdon's one-clause description.</td></tr>
+<tr><td><b>Jordan / jpfco</b></td><td class="ok">Yes</td><td class="no">No</td><td class="no">None</td><td>First-line source, not a cross-check. Gave complete rate tables for 107 Main, 28 Pleasant and 23 Orange today, and the only description anywhere of 23 Orange's pool and spa area. 762 listings.</td></tr>
+<tr><td><b>Fisher</b></td><td class="warn">Detail pages only</td><td class="ok">To Dec 2027</td><td class="no">Cells empty</td><td>Rental <em>search</em> unfetchable for a tenth run — permanently phone-only for discovery. 32 Hooper Farm's June–Sep 2027 cells all empty. New today: its rate pages say <em>"we are in the process of confirming <b>2026</b> rates with homeowners"</em>. Its rental page for 23 Orange was the only source to confirm the lap pool.</td></tr>
+<tr><td><b>Maury People / Sotheby's</b></td><td class="ok">Yes</td><td class="no">No</td><td class="no">None</td><td>623 rentals, "© 2026 Destination Realty Corp", "2027" appears nowhere. <b>Caution learned today:</b> its 23 Orange copy is word-for-word identical to Great Point's, so on that house it is not an independent source.</td></tr>
+<tr><td><b>nantucketrentals.com</b></td><td class="ok">Yes</td><td class="no">No</td><td class="no">None</td><td>Cleanest year tripwire available — one fetch, one unambiguous answer. Title still "Leading Source for <b>2026</b> Rentals", "© 2026", "2027" appears nowhere. Not flipped.</td></tr>
+<tr><td><b>Atlantic East · BHHS · Raveis · Lee · Compass</b></td><td class="warn">Per-address only</td><td class="no">No</td><td class="no">None</td><td>Useful for cross-reads on named houses; none is a discovery source. Lee's rental search returns "no properties found".</td></tr>
+<tr><td><b>Vrbo · Airbnb · Copley · Killen · Nantucket Rental Co.</b></td><td class="no">No</td><td>—</td><td>—</td><td>JS-only, 404, or "under construction". Monthly recheck only.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>2026 comparables — price calibration</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Address</th><th>Area</th><th>BR/BA</th><th>2026 $/week</th><th>Est. 2027 at 5–8%</th><th></th></tr></thead>
+<tbody>
+<tr><td>4.5 Gay St</td><td>Town</td><td>5/3</td><td>$8,000–8,500</td><td>—</td><td class="small">below band</td></tr>
+<tr><td>8 Sesapana Rd</td><td>Middle Moors</td><td>5/3.1</td><td>$12,000</td><td>—</td><td class="small">below band</td></tr>
+<tr><td>28 Pleasant St</td><td>Town</td><td>5/5</td><td>$14,000–16,000</td><td>$16.8–17.3k</td><td class="small">watch · new</td></tr>
+<tr><td>14 Gardner St</td><td>Town</td><td>5/5.3</td><td>$15,000–17,000</td><td>—</td><td></td></tr>
+<tr><td>32 Hooper Farm Rd</td><td>Mid Island</td><td>5/4</td><td>$15,500–22,500</td><td>$23.6–24.3k</td><td class="small">#5</td></tr>
+<tr><td>41 Dukes Rd</td><td>W of Town</td><td>5/4.1</td><td>$16,000</td><td>$16.8–17.3k</td><td class="small">#9 · value play</td></tr>
+<tr><td>13 New Lane</td><td>Town</td><td>5/5.1</td><td>$17,000–22,000</td><td>$23.1–23.8k</td><td class="small">watch</td></tr>
+<tr><td>107 Main St</td><td>Town</td><td>6/5</td><td>$15,750–19,250</td><td>—</td><td class="small">ruled out · cottage</td></tr>
+<tr><td>9 West Chester St</td><td>Town</td><td>6/6.5</td><td>$17,500–20,000</td><td>$21.0–21.6k</td><td class="small">#10</td></tr>
+<tr><td>10 Lyon St</td><td>Town</td><td>7/7.5</td><td>$18,800–23,500</td><td>$24.7–25.4k</td><td class="small">#3 · best $/BR</td></tr>
+<tr><td>23 Orange St</td><td>Town</td><td>5/5.2</td><td>$19,500–19,900</td><td>$20.5–21.5k</td><td class="small">#4 · new</td></tr>
+<tr><td>9 Pilgrim Ct</td><td>Cliff</td><td>5/5.1</td><td>$20,000</td><td>$21.0–21.6k</td><td class="small">#11</td></tr>
+<tr><td>30 Hummock Pond Rd</td><td>Hummock Pond</td><td>5/4.1</td><td>$23,000</td><td>—</td><td class="small">borderline area</td></tr>
+<tr><td>13R Evergreen Way</td><td>Surfside</td><td>5/6.5</td><td>$24,000</td><td>$25.2–25.9k</td><td class="small">#6</td></tr>
+<tr><td>47A West Chester St</td><td>W of Town</td><td>5/4.1</td><td>$24,000</td><td>$25.2–25.9k</td><td class="small">#1</td></tr>
+<tr><td>5 Monohansett Rd</td><td>Surfside</td><td>5/5.2</td><td>$25,000–30,000</td><td>$26.3–32.4k</td><td class="small">#2 · may breach</td></tr>
+<tr><td>1 Derrymore Rd</td><td>Cliff</td><td>5/5.1</td><td>$26,500–29,500</td><td>$31.0–31.9k</td><td class="small">#7 · through ceiling</td></tr>
+<tr><td>65 Centre St</td><td>Town</td><td>5/4.3</td><td>$27,500</td><td>$28.9–29.7k</td><td class="small">ruled out</td></tr>
+<tr><td>74 Main St</td><td>Town</td><td>5/4</td><td>$20,000–28,000</td><td>$29.4–30.2k</td><td class="small">#8</td></tr>
+<tr><td>5 Sherburne Tpke · 4 Mioxes Way</td><td>Cliff · Cisco</td><td>5/5.1 · 5/6.2</td><td>$30,000</td><td>—</td><td class="small">at ceiling</td></tr>
+<tr><td>21 Boulevarde · 14 Blackfish Ln · 11 Hulbert Ave</td><td>Surfside · Sconset · Brant Pt</td><td>5BR</td><td>$30,000–35,000</td><td>—</td><td class="small">over band</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small" style="margin-top:10px"><b>Read:</b> Town and edge-of-Town 5–7BR clears $15,000–25,000 in 2026, so the $30,000 ceiling has real headroom at 5–8% escalation for most of the shortlist. At risk of breaching: 5 Monohansett, 1 Derrymore, 74 Main's peak week. Most comfortable: 41 Dukes $16,000, 28 Pleasant $16,000, 9 West Chester $20,000, <b>23 Orange $19,900</b>, 32 Hooper Farm $22,500, 10 Lyon $23,500. Nobody is quoting a 2027 premium yet.</p>
+<p class="small"><b>And the pattern that keeps holding:</b> the houses that best serve outdoor living are mostly the cheaper ones. 41 Dukes at $16,000 has a better-documented deck than 65 Centre at $27,500; 23 Orange at $19,900 has a pool that 74 Main at $28,000 does not. The exception is at the very top — 5 Monohansett has both the best outdoor space and the highest price. So the rule is "mid-band beats the address premium", not "cheaper is always better".</p>
+<p class="small"><b>Land, shade and counted seats.</b> Lot ladder: 47A 1.22 ac &gt; 5 Monohansett 1.19 &gt; 13R Evergreen 0.92 &gt;&gt; 41 Dukes 0.46 &gt; 32 Hooper Farm 0.42 &gt;&gt; 1 Derrymore 0.22 &gt; 9 Pilgrim 0.18 &gt; 74 Main 0.13 &gt; 10 Lyon 0.08. Unknown: 23 Orange, 9 West Chester, 13 New Lane, 28 Pleasant, all WNAV. Only <b>five</b> listings in ten runs state a covered outdoor room (5 Monohansett, 10 Lyon, 74 Main, WNAV 30765, and 28 Pleasant as of today); only <b>three</b> state an outdoor dining seat count (5 Monohansett, 10 Lyon, WNAV 40838 — all ten); only <b>one</b> states the yard is fenced (32 Hooper Farm). A counted number is worth ten adjectives, and shade is what a July afternoon actually needs.</p>
+
+<h2>Run log</h2>
+<dl class="log">
+<dt>Run 0 — 26 Jul 2026</dt><dd>Baseline recon; criteria set; no 2027 listings anywhere.</dd>
+<dt>Run 1 — 27 Jul</dt><dd>Zero July 2027 listings across twelve sources. Established the first-refusal timing, the Steamship date and the 2026 comps.</dd>
+<dt>Run 2 — 28 Jul</dt><dd><b>WeNeedAVacation's 2027 season opened.</b> First bookable candidate: Naushop 31238 at $15,450/wk with the whole month open. Publishing pipeline built.</dd>
+<dt>Run 3 — 29 Jul</dt><dd>Added WNAV 40838. Swept Monomoy and Brant Point. Page confirmed live.</dd>
+<dt>Run 4 — 30 Jul</dt><dd><b>Tim called Great Point; the broker sent five hand-picked 5BR houses.</b> Tim restated his priorities — outdoor living near-absolute, walkability solvable by bike or Uber — and the set was re-ranked. 65 Centre fell from #1 to #5 on the reordering alone.</dd>
+<dt>Run 5 — 31 Jul</dt><dd><b>47A West Chester's renovation cleared from two sources; moved to #1.</b> Discovered the sale-listing technique — rental listings hide renovation years, real-estate listings publish them.</dd>
+<dt>Run 6 — 1 Aug</dt><dd><b>74 Main Street found</b> — the first candidate surfaced by the sweep rather than the broker. 41 Dukes unblocked. Lot size added as a formal scoring input. Caught a summariser error that would have produced a false buy signal.</dd>
+<dt>Run 7 — 2 Aug</dt><dd><b>1 Derrymore and 13R Evergreen Way found.</b> Discovered that Congdon shows only 32 of 738 listings and rotates them between runs.</dd>
+<dt>Run 8 — 3 Aug</dt><dd><b>32 Hooper Farm Road found</b> — saltwater pool, fully fenced yard, $22,500 with real headroom. Fisher's individual rental pages proved static and fetchable with calendars running to December 2027 — a per-address 2027 tripwire.</dd>
+<dt>Run 9 — 4 Aug</dt><dd><b>5 Monohansett rose from #12 to #2</b> on a clean Great Point sale record and jpfco's outdoor copy — pizza oven, outdoor fireplace, ten-seat table, pool, sport court. <b>10 Lyon Street entered at #3</b> on a complete 2024 renovation. Great Point's bare index flipped to "2027". 38 Union found and ruled out the same run.</dd>
+<dt>Run 10 — 5 Aug · this run</dt><dd><b>23 Orange Street enters at #4</b> — Town, steps from Main Street, 5BR/5.2, $19,500–19,900/wk, renovated 2016 on a configuration-matched 2023 sale record, and a <b>lap pool confirmed by Fisher and Jordan that Great Point and Maury both omit</b>. <b>107 Main Street found and ruled out the same run</b> — its attached cottage "may be occupied by another tenant". <b>28 Pleasant Street added as a watch</b> at $16,000 for July with a covered porch off the kitchen, gated on a missing renovation date. <b>13R Evergreen promoted to #6</b> — a new Great Point sale record proves a 2024 build on 0.92 acres and describes a pool and stone patio that Congdon's truncated copy never mentions. <b>Great Point's 2027 header spread to ?page=2</b>, three of four variants now, three-prompt verified — but 47A's rates are still 2026-only and last updated 13 May 2026. <b>5 Monohansett's July rate is not obtainable online</b> — all seventeen jpfco cells transcribe as $0 and no other agency carries the house; it is a phone question permanently. No 2027 rate published by any brokerage for a tenth consecutive run. Naushop 31238 unchanged and unbooked for a ninth day. Nothing else gone, nothing booked.</dd>
+</dl>
+
+<footer>
+Generated 5 August 2026 · Run 10 · Nantucket July 2027 tracker · <a href="https://timwein.github.io/nantucket/">timwein.github.io/nantucket</a><br>
+Condition and outdoor assessments are built from listing copy, amenity lists, stated renovation years, real-estate sale records and cross-agency comparison. No photographs have been examined — photographs of the outdoor space remain the single highest-value missing input, and are worth asking every agency for.
+</footer>
+
+</div>
+</body>
+</html>
